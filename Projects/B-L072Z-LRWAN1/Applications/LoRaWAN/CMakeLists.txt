@@ -13,6 +13,7 @@ set(AVAILABLE_APPLICATIONS
     personal
     static
     scanner
+    PersonalNode
 )
 
 # Default app

@@ -42,18 +42,11 @@ extern "C" {
   */
 typedef enum
 {
-  /* USER CODE BEGIN CFG_LPM_Id_t_0 */
-
-  /* USER CODE END CFG_LPM_Id_t_0 */
-  CFG_LPM_APPLI_Id,
-  CFG_LPM_RTC_Id,
-  CFG_LPM_UART_TX_Id,
-  CFG_LPM_TCXO_WA_Id,
-  /* USER CODE BEGIN CFG_LPM_Id_t */
-
-  /* USER CODE END CFG_LPM_Id_t */
+  CFG_LPM_UART_TX_Id = 0,
+  CFG_LPM_RTC_Id     = 1,
+ CFG_LPM_APPLI_Id   = 2,
+  CFG_LPM_Id_Nb
 } CFG_LPM_Id_t;
-
 /*---------------------------------------------------------------------------*/
 /*                             sequencer definitions                         */
 /*---------------------------------------------------------------------------*/
@@ -64,11 +57,8 @@ typedef enum
   */
 typedef enum
 {
-  CFG_SEQ_Prio_0,
-  /* USER CODE BEGIN CFG_SEQ_Prio_Id_t */
-
-  /* USER CODE END CFG_SEQ_Prio_Id_t */
-  CFG_SEQ_Prio_NBR,
+   CFG_SEQ_Prio_0 = 0,
+  CFG_SEQ_Prio_Nb
 } CFG_SEQ_Prio_Id_t;
 
 /**
@@ -77,12 +67,10 @@ typedef enum
   */
 typedef enum
 {
-  CFG_SEQ_Task_LmHandlerProcess,
-  CFG_SEQ_Task_LoRaSendOnTxTimerOrButtonEvent,
-  /* USER CODE BEGIN CFG_SEQ_Task_Id_t */
-
-  /* USER CODE END CFG_SEQ_Task_Id_t */
-  CFG_SEQ_Task_NBR
+  CFG_SEQ_Task_LmHandlerProcess               = 0, /*!< LoRaWAN MAC process  */
+  CFG_SEQ_Task_LoRaSendOnTxTimerOrButtonEvent = 1, /*!< SendTxData           */
+  CFG_SEQ_Task_PersonalNodeRxProcess          = 2, /*!< PN RX decode task    */
+  CFG_SEQ_Task_Nb                                  /* keep last, must be ≤32 */
 } CFG_SEQ_Task_Id_t;
 
 /* USER CODE BEGIN ET */
