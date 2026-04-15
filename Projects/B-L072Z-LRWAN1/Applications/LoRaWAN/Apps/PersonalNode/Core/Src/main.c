@@ -87,8 +87,7 @@ int main(void)
 
   /* USER CODE BEGIN SysInit */
   /* USER CODE END SysInit */
-  SystemApp_Init();
-  
+
   /* Initialize all configured peripherals */
   MX_LoRaWAN_Init();
 
@@ -115,7 +114,7 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
-
+    MX_LoRaWAN_Process();
 
     /* USER CODE BEGIN 3 */
     uint32_t now = HAL_GetTick();
