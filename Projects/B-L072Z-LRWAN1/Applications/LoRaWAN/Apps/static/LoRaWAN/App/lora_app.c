@@ -511,7 +511,7 @@ static void PN_RxClose(void)
   if (!rx_active) return;
   rx_active = 0;
   pnRxState = PN_RX_IDLE;
-  Radio.Sleep();
+  Radio.Standby();
   UTIL_LPM_SetStopMode(1 << CFG_LPM_APPLI_Id, UTIL_LPM_ENABLE);
   APP_LOG(TS_ON, VLEVEL_M, "  [PN-RX] Stopped (radio sleep)\r\n");
 }
@@ -582,7 +582,7 @@ static void PN_OnRxTimeout(void)
 
 static void PN_OnRxError(void)
 {
-  Radio.Sleep();
+  Radio.Standby();
   pnRxState = PN_RX_ERROR;
   UTIL_SEQ_SetTask(1 << CFG_SEQ_Task_PersonalNodeRxProcess, CFG_SEQ_Prio_0);
 }

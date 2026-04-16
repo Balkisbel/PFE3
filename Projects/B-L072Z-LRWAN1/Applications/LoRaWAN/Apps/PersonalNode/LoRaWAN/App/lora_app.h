@@ -1,25 +1,11 @@
 /* USER CODE BEGIN Header */
 /**
   ******************************************************************************
-  * @file    lora_app.h
-  * @author  MCD Application Team
-  * @brief   Header of application of the LRWAN Middleware
-  ******************************************************************************
-  * @attention
-  *
-  * <h2><center>&copy; Copyright (c) 2020 STMicroelectronics.
-  * All rights reserved.</center></h2>
-  *
-  * This software component is licensed by ST under Ultimate Liberty license
-  * SLA0044, the "License"; You may not use this file except in compliance with
-  * the License. You may obtain a copy of the License at:
-  *                             www.st.com/SLA0044
-  *
+  * @file    lora_app.h — PersonalNode
   ******************************************************************************
   */
 /* USER CODE END Header */
 
-/* Define to prevent recursive inclusion -------------------------------------*/
 #ifndef __LORA_APP_H__
 #define __LORA_APP_H__
 
@@ -38,7 +24,6 @@ extern "C" {
 /* USER CODE END ET */
 
 /* Exported constants --------------------------------------------------------*/
-
 /* USER CODE BEGIN EC */
 /* USER CODE END EC */
 
@@ -47,22 +32,14 @@ extern "C" {
 /* USER CODE END EM */
 
 /* Exported functions prototypes ---------------------------------------------*/
-/**
-  * @brief  Init Lora Application
-  */
-void LoRaWAN_Init(void);
+void LoRaWAN_Init  (void);
 
 /* USER CODE BEGIN EFP */
-/**
-  * @brief  Envoi d'un paquet LoRa raw 11 bytes
-  * @param  status : STATUS_OK / STATUS_FALL / STATUS_SOS
-  */
 void    LoRa_Send     (uint8_t status);
-
-/**
-  * @brief  Résultat du dernier envoi
-  */
 uint8_t LoRa_LastTxOk (void);
+
+/* Appelée depuis HAL_GPIO_EXTI_Callback dans main.c */
+void    PN_SOS_Trigger(void);
 /* USER CODE END EFP */
 
 #ifdef __cplusplus
@@ -70,5 +47,3 @@ uint8_t LoRa_LastTxOk (void);
 #endif
 
 #endif /*__LORA_APP_H__*/
-
-/************************ (C) COPYRIGHT STMicroelectronics *****END OF FILE****/
